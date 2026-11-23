@@ -40,6 +40,7 @@ export async function callBackend(
   };
 
   console.log(`[backend] ${method} ${url}`);
+  console.log(`[backend] SecretKey present: ${!!SecretKey}, value: ${SecretKey ?? 'undefined'}`);
   const res = await fetch(url, init);
   const text = await res.text();
   console.log(`[backend] response ${res.status}`);
