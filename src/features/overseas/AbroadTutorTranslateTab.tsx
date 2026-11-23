@@ -589,11 +589,21 @@ function TranslationResultView({ data }: { data: TutorTranslationResponse }) {
   );
 }
 
+const TRANSLATE_TYPES: { label: string; type: string }[] = [
+  { label: "소개서", type: "classInfo" },
+  { label: "멀티소개서", type: "multi" },
+  { label: "수업교재", type: "textbook" },
+  { label: "한회차수업계획", type: "singleSessionPlan" },
+  { label: "경험", type: "experience" },
+  { label: "경력", type: "career" },
+  { label: "후기", type: "review" },
+];
+
 // ─── 메인 컴포넌트 ────────────────────────────────────────────────────────────
 
 export function AbroadTutorTranslateTab() {
   const [translateNickname, setTranslateNickname] = useState("");
-  const [translateBusy, setTranslateBusy]         = useState(false);
+  const [translateBusyType, setTranslateBusyType] = useState<string | null>(null);
   const [translateResult, setTranslateResult]     = useState<ResultState | null>(null);
 
   const [resetNickname, setResetNickname] = useState("");
@@ -609,16 +619,16 @@ export function AbroadTutorTranslateTab() {
   const { env }    = useEnv();
 
   const handleTranslate = useCallback(
-    async (e: React.FormEvent) => {
-      e.preventDefault();
+    async (type: string | null) => {
       if (!translateNickname.trim()) { setTranslateResult({ ok: false, message: "닉네임을 입력해주세요." }); return; }
 
-      setTranslateBusy(true);
+      const busyKey = type ?? "__all__";
+      setTranslateBusyType(busyKey);
       setTranslateResult(null);
       try {
-        const r = await callProxy("/admin/test/abroad/translate/nickname", {
-          nickname: translateNickname.trim(),
-        }, { env });
+        const params: Record<string, string> = { nickname: translateNickname.trim() };
+        if (type) params.type = type;
+        const r = await callProxy("/admin/test/abroad/translate/nickname", params, { env });
 
         if (!r.body.trim()) { setTranslateResult({ ok: false, message: `빈 응답 (${r.status})` }); return; }
         const json = JSON.parse(r.body) as { isSuccess: boolean; systemMessage: string | null };
@@ -631,11 +641,12 @@ export function AbroadTutorTranslateTab() {
         if (e instanceof UnauthenticatedError) { await logout(); return; }
         setTranslateResult({ ok: false, message: `오류: ${e instanceof Error ? e.message : String(e)}` });
       } finally {
-        setTranslateBusy(false);
+        setTranslateBusyType(null);
       }
     },
     [translateNickname, env, logout],
   );
+
 
   const handleReset = useCallback(
     async (e: React.FormEvent) => {
@@ -704,7 +715,7 @@ export function AbroadTutorTranslateTab() {
       <p className="page-title">소개서 번역</p>
       <p className="page-subtitle">선생님의 소개서 정보를 다국어로 번역하거나 번역 데이터를 초기화합니다.</p>
 
-      <form className="section" onSubmit={(e) => void handleTranslate(e)} noValidate>
+      <div className="section">
         <p className="section-title">소개서 번역 실행</p>
         <p style={{ margin: "0 0 12px", fontSize: 13, color: "#718096" }}>
           번역은 백그라운드에서 진행되며 즉시 완료되지 않을 수 있습니다.
@@ -724,12 +735,42 @@ export function AbroadTutorTranslateTab() {
           />
         </div>
 
-        <button type="submit" className="btn btn-send" disabled={translateBusy}>
-          {translateBusy ? "요청 중..." : "번역 실행"}
+        <button
+          type="button"
+          className="btn btn-send"
+          disabled={translateBusyType !== null}
+          onClick={() => void handleTranslate(null)}
+          style={{ marginBottom: 10, width: "100%" }}
+        >
+          {translateBusyType === "__all__" ? "요청 중..." : "전체번역"}
         </button>
 
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+          {TRANSLATE_TYPES.map(({ label, type }) => (
+            <button
+              key={type}
+              type="button"
+              disabled={translateBusyType !== null}
+              onClick={() => void handleTranslate(type)}
+              style={{
+                padding: "6px 14px",
+                borderRadius: 6,
+                fontSize: 13,
+                fontWeight: 500,
+                cursor: translateBusyType !== null ? "not-allowed" : "pointer",
+                border: "1px solid #cbd5e0",
+                background: translateBusyType === type ? "#ebf8ff" : "#f7fafc",
+                color: translateBusyType === type ? "#2b6cb0" : "#4a5568",
+                opacity: translateBusyType !== null && translateBusyType !== type ? 0.6 : 1,
+              }}
+            >
+              {translateBusyType === type ? "요청 중..." : label}
+            </button>
+          ))}
+        </div>
+
         <ResultBox result={translateResult} />
-      </form>
+      </div>
 
       <form className="section" onSubmit={(e) => void handleView(e)} noValidate>
         <p className="section-title">번역 결과 조회</p>
