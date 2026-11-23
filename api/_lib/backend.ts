@@ -19,7 +19,7 @@ export async function callBackend(
   extraHeaders?: Record<string, string>,
 ): Promise<BackendResponse> {
   const { BACKEND_SHARED_SECRET } = getEnv();
-  const SecretKey = process.env.SecretKey;
+  const secretKey = process.env.ADMIN_SECRET_KEY;
   const qs = query.toString();
   // overrideBaseUrl 지정 시: 해당 호스트 + path (외부 서버는 /api prefix 없음).
   // 미지정 시: 환경별 기본 호스트 + /api prefix + path.
@@ -31,7 +31,7 @@ export async function callBackend(
     method,
     headers: {
       Authorization: `Bearer ${BACKEND_SHARED_SECRET}`,
-      ...(SecretKey ? { 'X-Secret-Key': SecretKey } : {}),
+      ...(secretKey ? { 'X-Secret-Key': secretKey } : {}),
       Accept: 'application/json, text/plain, */*',
       ...(body ? { 'Content-Type': 'application/json' } : {}),
       ...(extraHeaders ?? {}),
@@ -41,7 +41,6 @@ export async function callBackend(
   };
 
   console.log(`[backend] ${method} ${url}`);
-  console.log(`[backend] SecretKey present: ${!!SecretKey}, value: ${SecretKey ?? 'undefined'}`);
   const res = await fetch(url, init);
   const text = await res.text();
   console.log(`[backend] response ${res.status}`);
