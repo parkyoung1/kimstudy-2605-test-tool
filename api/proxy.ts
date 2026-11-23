@@ -23,8 +23,9 @@ import { rateLimit } from './_lib/ratelimit.js';
  *   GET /api/proxy?_p=/admin/test/matching/scheduler&type=check_matching&nickname=foo
  */
 export default async function handler(req: VercelRequest, res: VercelResponse) {
+  let envObj: ReturnType<typeof getEnv> | null = null;
   try {
-    getEnv();
+    envObj = getEnv();
   } catch (e) {
     console.error('[proxy] server_misconfigured', e);
     res.status(500).json({ error: 'server_misconfigured' });
@@ -33,6 +34,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   if (!verifyOrigin(req, res)) return;
   if (!(await requireAuth(req, res))) return;
+
+  // 디버그: SecretKey 환경변수 확인 (임시)
+  if (req.query._debug_secret === '1') {
+    res.status(200).json({ SecretKey_present: !!(envObj?.SecretKey), SecretKey_value: envObj?.SecretKey ?? null });
+    return;
+  }
 
   const method = (req.method ?? 'GET').toUpperCase();
   if (method !== 'GET' && method !== 'POST' && method !== 'PATCH') {
