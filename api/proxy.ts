@@ -23,9 +23,8 @@ import { rateLimit } from './_lib/ratelimit.js';
  *   GET /api/proxy?_p=/admin/test/matching/scheduler&type=check_matching&nickname=foo
  */
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  let envObj: ReturnType<typeof getEnv> | null = null;
   try {
-    envObj = getEnv();
+    getEnv();
   } catch (e) {
     console.error('[proxy] server_misconfigured', e);
     res.status(500).json({ error: 'server_misconfigured' });
