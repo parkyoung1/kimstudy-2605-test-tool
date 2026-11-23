@@ -105,7 +105,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const upstream = await callBackend(method, path, query, body, env, entry.baseUrl, entry.extraHeaders);
     res.setHeader('Content-Type', upstream.contentType);
     res.setHeader('Cache-Control', 'no-store');
-    res.status(upstream.status).send(upstream.body);
+    // 백엔드 401은 세션 만료가 아니라 서버 설정 문제이므로 403으로 변환
+    const status = upstream.status === 401 ? 403 : upstream.status;
+    res.status(status).send(upstream.body);
   } catch (e) {
     console.error('[proxy] upstream_unreachable', e);
     res.status(502).json({ error: 'upstream_unreachable' });
