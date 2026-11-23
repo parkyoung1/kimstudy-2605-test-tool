@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-export default function handler(req: VercelRequest, res: VercelResponse) {
+export default function handler(_req: VercelRequest, res: VercelResponse) {
   const secretKey = process.env['ADMIN_SECRET_KEY'];
   const allKeys = Object.keys(process.env);
   res.status(200).json({
