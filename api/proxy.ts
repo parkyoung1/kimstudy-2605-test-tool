@@ -37,7 +37,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   // 디버그: SecretKey 환경변수 확인 (임시)
   if (req.query._debug_secret === '1') {
-    res.status(200).json({ SecretKey_present: !!(envObj?.SecretKey), SecretKey_value: envObj?.SecretKey ?? null });
+    const sk = process.env.SecretKey;
+    res.status(200).json({ SecretKey_present: !!sk, SecretKey_value: sk ?? null });
     return;
   }
 
