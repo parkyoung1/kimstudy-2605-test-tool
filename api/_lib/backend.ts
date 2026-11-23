@@ -41,6 +41,7 @@ export async function callBackend(
   };
 
   console.log(`[backend] ${method} ${url}`);
+  console.log(`[backend] ADMIN_SECRET_KEY: ${secretKey ?? 'undefined'}, keys: ${Object.keys(process.env).join(',')}}`);
   const res = await fetch(url, init);
   const text = await res.text();
   console.log(`[backend] response ${res.status}`);
