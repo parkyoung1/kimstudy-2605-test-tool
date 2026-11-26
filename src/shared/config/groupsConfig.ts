@@ -17,6 +17,7 @@ import { SuhaengPaymentAddTab } from '../../features/suhaeng/SuhaengPaymentAddTa
 import { SuhaengPaymentResetTab } from '../../features/suhaeng/SuhaengPaymentResetTab';
 import { AbroadKeywordPoolTab } from '../../features/overseas/AbroadKeywordPoolTab';
 import { AbroadTutorTranslateTab } from '../../features/overseas/AbroadTutorTranslateTab';
+import { AbroadChangeEmailTab } from '../../features/overseas/AbroadChangeEmailTab';
 import { PassResetTab } from '../../features/pass-reset/PassResetTab';
 import { SafetyNumberTab } from '../../features/account/SafetyNumberTab';
 import { SincerityDemotionTab } from '../../features/sincerity-demotion/SincerityDemotionTab';
@@ -108,6 +109,7 @@ export const GROUPS: readonly GroupConfig[] = [
       { id: 'nickname-convert', label: '선생님닉네임변환', component: AbroadNicknameConvertTab },
       { id: 'tutor-translate', label: '소개서번역', component: AbroadTutorTranslateTab },
       { id: 'keyword-pool', label: '키워드검색용풀확인', component: AbroadKeywordPoolTab },
+      { id: 'change-email', label: '이메일변경', component: AbroadChangeEmailTab },
     ],
   },
   // {
