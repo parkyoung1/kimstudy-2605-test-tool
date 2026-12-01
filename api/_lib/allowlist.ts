@@ -600,6 +600,12 @@ export const ALLOWLIST: readonly AllowlistEntry[] = [
     dangerous: false,
   },
   {
+    action: 'abroad:runTranslationQueue',
+    path: /^\/admin\/test\/abroad\/translation-queue\/run$/,
+    method: 'POST',
+    dangerous: false,
+  },
+  {
     action: 'popup:removeStandardRegulations',
     path: /^\/admin\/test\/remove\/standardregulations$/,
     method: 'GET',

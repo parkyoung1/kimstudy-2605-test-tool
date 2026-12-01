@@ -17,6 +17,7 @@ import { SuhaengPaymentAddTab } from '../../features/suhaeng/SuhaengPaymentAddTa
 import { SuhaengPaymentResetTab } from '../../features/suhaeng/SuhaengPaymentResetTab';
 import { AbroadKeywordPoolTab } from '../../features/overseas/AbroadKeywordPoolTab';
 import { AbroadTutorTranslateTab } from '../../features/overseas/AbroadTutorTranslateTab';
+import { AbroadTranslationQueueTab } from '../../features/overseas/AbroadTranslationQueueTab';
 import { PassResetTab } from '../../features/pass-reset/PassResetTab';
 import { SafetyNumberTab } from '../../features/account/SafetyNumberTab';
 import { SincerityDemotionTab } from '../../features/sincerity-demotion/SincerityDemotionTab';
@@ -105,6 +106,7 @@ export const GROUPS: readonly GroupConfig[] = [
       { id: 'change-setting', label: '한국인/외국인 변경', component: OverseasChangeSettingTab },
       { id: 'send-email', label: '이메일발송', component: OverseasSendEmailTab },
       { id: 'send-custom-email', label: '이메일발송(버튼url)', component: OverseasSendCustomEmailTab },
+      { id: 'translation-queue', label: '번역 워커 실행', component: AbroadTranslationQueueTab },
       { id: 'nickname-convert', label: '선생님닉네임변환', component: AbroadNicknameConvertTab },
       { id: 'tutor-translate', label: '소개서번역', component: AbroadTutorTranslateTab },
       { id: 'keyword-pool', label: '키워드검색용풀확인', component: AbroadKeywordPoolTab },
