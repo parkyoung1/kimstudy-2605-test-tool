@@ -1,10 +1,11 @@
 import { useState, useCallback } from "react";
-import { callProxyPost, UnauthenticatedError } from "../../shared/api/client";
+import { UnauthenticatedError } from "../../shared/api/client";
 import { useAuth } from "../../shared/auth/AuthProvider";
 import { useEnv } from "../../shared/config/EnvContext";
 import { ResultBox, type ResultState } from "../../shared/ui/ResultBox";
 
 export function AbroadTranslationQueueTab() {
+  const [limit, setLimit]   = useState("");
   const [busy, setBusy]     = useState(false);
   const [result, setResult] = useState<ResultState | null>(null);
 
@@ -15,7 +16,22 @@ export function AbroadTranslationQueueTab() {
     setBusy(true);
     setResult(null);
     try {
-      const r = await callProxyPost("/admin/test/abroad/translation-queue/run", {}, { env });
+      const trimmed = limit.trim();
+      const baseParams: Record<string, string> = {
+        _p: "/admin/test/abroad/translation-queue/run",
+      };
+      if (env) baseParams._env = env;
+      if (trimmed) baseParams.limit = trimmed;
+      const search = new URLSearchParams(baseParams);
+      const res = await fetch(`/api/proxy?${search.toString()}`, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { Accept: "application/json, */*", "Content-Type": "application/json" },
+        body: JSON.stringify({}),
+      });
+      if (res.status === 401) { await logout(); return; }
+      const text = await res.text();
+      const r = { ok: res.ok, status: res.status, body: text };
 
       if (!r.body.trim()) { setResult({ ok: false, message: `빈 응답 (${r.status})` }); return; }
       const json = JSON.parse(r.body) as { isSuccess: boolean; systemMessage: string | null };
@@ -30,7 +46,7 @@ export function AbroadTranslationQueueTab() {
     } finally {
       setBusy(false);
     }
-  }, [env, logout]);
+  }, [limit, env, logout]);
 
   return (
     <div>
@@ -40,8 +56,20 @@ export function AbroadTranslationQueueTab() {
       <div className="section">
         <p className="section-title">워커 실행</p>
         <p style={{ margin: "0 0 12px", fontSize: 13, color: "#718096" }}>
-          별도 입력값 없이 실행합니다. 큐에 작업이 없으면 아무 처리도 하지 않습니다.
+          처리 갯수를 비워두면 기본값(100개)으로 실행됩니다.
         </p>
+        <div className="field">
+          <label htmlFor="tq_limit">처리 갯수 (선택)</label>
+          <input
+            id="tq_limit"
+            type="number"
+            min={1}
+            placeholder="미입력 시 기본값 100"
+            autoComplete="off"
+            value={limit}
+            onChange={(e) => setLimit(e.target.value)}
+          />
+        </div>
         <button
           type="button"
           className="btn btn-send"
