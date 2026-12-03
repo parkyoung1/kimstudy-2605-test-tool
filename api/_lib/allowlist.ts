@@ -624,6 +624,12 @@ export const ALLOWLIST: readonly AllowlistEntry[] = [
     dangerous: false,
   },
   {
+    action: 'account:setAlarmSetting',
+    path: /^\/admin\/testr\/set\/alarm\/setting$/,
+    method: 'GET',
+    dangerous: false,
+  },
+  {
     action: 'abroad:changeEmail',
     path: /^\/admin\/test\/abroad\/change\/email$/,
     method: 'GET',

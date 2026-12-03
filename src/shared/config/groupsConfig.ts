@@ -21,6 +21,7 @@ import { AbroadTranslationQueueTab } from "../../features/overseas/AbroadTransla
 import { AbroadChangeEmailTab } from "../../features/overseas/AbroadChangeEmailTab";
 import { PassResetTab } from "../../features/pass-reset/PassResetTab";
 import { SafetyNumberTab } from "../../features/account/SafetyNumberTab";
+import { AlarmSettingTab } from "../../features/account/AlarmSettingTab";
 import { SincerityDemotionTab } from "../../features/sincerity-demotion/SincerityDemotionTab";
 import { AuthPhoneTab } from "../../features/auth-phone/authPhoneTab";
 import { DormantTab } from "../../features/dormant/DormantTab";
@@ -212,6 +213,7 @@ export const GROUPS: readonly GroupConfig[] = [
         component: SignupFunnelLogTab,
       },
       { id: "safety-number", label: "안심번호", component: SafetyNumberTab },
+      { id: "alarm-setting", label: "알림설정 초기화", component: AlarmSettingTab },
     ],
   },
   {
