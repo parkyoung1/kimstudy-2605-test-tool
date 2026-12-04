@@ -29,6 +29,7 @@ import { MembershipLevelTab } from "../../features/patch-2608/MembershipLevelTab
 import { GenderChangeTab } from "../../features/patch-2608/GenderChangeTab";
 import { SignupFunnelLogTab } from "../../features/patch-2608/SignupFunnelLogTab";
 import { EngagePopupTab } from "../../features/engage-popup/EngagePopupTab";
+import { SpecialSubjectPopupResetTab } from "../../features/popup/SpecialSubjectPopupResetTab";
 import { BudgetPopupResetTab } from "../../features/patch-2607/BudgetPopupResetTab";
 import { AcademyLawPopupTab } from "../../features/patch-2607/AcademyLawPopupTab";
 import { IncheonPopupResetTab } from "../../features/popup/IncheonPopupResetTab";
@@ -87,7 +88,6 @@ export const GROUPS: readonly GroupConfig[] = [
   {
     id: "suhaeng",
     label: "김수행",
-    badge: "new",
     features: [
       { id: "reset", label: "회원초기화", component: SuhaengResetTab },
       {
@@ -120,7 +120,6 @@ export const GROUPS: readonly GroupConfig[] = [
   {
     id: "abroad",
     label: "해외개방",
-    badge: "new",
     features: [
       {
         id: "auth-phone",
@@ -193,6 +192,7 @@ export const GROUPS: readonly GroupConfig[] = [
     id: "account",
     label: "계정 상태 관리",
     features: [
+      { id: "alarm-setting", label: "학생학부모 알람설정 분기 초기화", component: AlarmSettingTab, badge: "new" },
       { id: "pass-reset", label: "PASS 인증 초기화", component: PassResetTab },
       {
         id: "degrade-black",
@@ -213,13 +213,13 @@ export const GROUPS: readonly GroupConfig[] = [
         component: SignupFunnelLogTab,
       },
       { id: "safety-number", label: "안심번호", component: SafetyNumberTab },
-      { id: "alarm-setting", label: "알림설정 초기화", component: AlarmSettingTab },
     ],
   },
   {
     id: "popup",
     label: "팝업 관련",
     features: [
+      { id: "special-subject-popup-reset", label: "2022전문과목재선택 팝업", component: SpecialSubjectPopupResetTab, badge: "new" },
       { id: "engage-popup", label: "과외구함 팝업", component: EngagePopupTab },
       {
         id: "budget-popup-reset",
