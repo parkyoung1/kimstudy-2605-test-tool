@@ -641,6 +641,12 @@ export const ALLOWLIST: readonly AllowlistEntry[] = [
     method: 'GET',
     dangerous: false,
   },
+  {
+    action: 'popup:specialSubjectSet',
+    path: /^\/admin\/test\/set\/specialSubject\/popup$/,
+    method: 'GET',
+    dangerous: false,
+  },
 ];
 
 export function matchAllowlist(

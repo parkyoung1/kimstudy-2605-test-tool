@@ -5,72 +5,184 @@ import { useEnv } from '../../shared/config/EnvContext';
 import { useToast } from '../../shared/ui/Toast';
 import { ResultBox, type ResultState } from '../../shared/ui/ResultBox';
 
+interface SetResponse {
+  isSuccess: boolean;
+  systemMessage: string | null;
+  isShowSpecialSubject2022Popup: boolean;
+  targetSubjects: string[];
+  addedCount: number;
+  removedLogCount: number;
+}
+
 export function SpecialSubjectPopupResetTab() {
-  const [nickname, setNickname] = useState('');
-  const [busy, setBusy]         = useState(false);
-  const [result, setResult]     = useState<ResultState | null>(null);
+  // ── 초기화 폼 상태 ──
+  const [resetNickname, setResetNickname] = useState('');
+  const [resetBusy, setResetBusy]         = useState(false);
+  const [resetResult, setResetResult]     = useState<ResultState | null>(null);
+
+  // ── 세팅 폼 상태 ──
+  const [setNickname, setSetNickname]     = useState('');
+  const [setBusy, setSetBusy]             = useState(false);
+  const [setResult, setSetResult]         = useState<ResultState | null>(null);
+  const [setData, setSetData]             = useState<SetResponse | null>(null);
 
   const { logout }          = useAuth();
   const { env }             = useEnv();
   const { show: showToast } = useToast();
 
-  const handleSubmit = useCallback(
+  // ── 초기화 제출 ──
+  const handleReset = useCallback(
     async (e: React.FormEvent) => {
       e.preventDefault();
-      if (!nickname.trim()) { setResult({ ok: false, message: 'nickname을 입력해주세요.' }); return; }
+      if (!resetNickname.trim()) { setResetResult({ ok: false, message: 'nickname을 입력해주세요.' }); return; }
 
-      setBusy(true);
-      setResult(null);
+      setResetBusy(true);
+      setResetResult(null);
       try {
-        const r = await callProxy('/admin/test/reset/specialSubject/popup', { nickname: nickname.trim() }, { env });
+        const r = await callProxy('/admin/test/reset/specialSubject/popup', { nickname: resetNickname.trim() }, { env });
         const json = JSON.parse(r.body) as { isSuccess: boolean; systemMessage: string | null };
         if (r.ok && json.isSuccess) {
           showToast('완료');
-          setResult({ ok: true, message: json.systemMessage ?? '초기화 완료' });
-          setNickname('');
+          setResetResult({ ok: true, message: json.systemMessage ?? '초기화 완료' });
+          setResetNickname('');
         } else {
-          setResult({ ok: false, message: json.systemMessage ?? `실패 (${r.status})` });
+          setResetResult({ ok: false, message: json.systemMessage ?? `실패 (${r.status})` });
         }
       } catch (e) {
         if (e instanceof UnauthenticatedError) { await logout(); return; }
-        setResult({ ok: false, message: `오류: ${e instanceof Error ? e.message : String(e)}` });
+        setResetResult({ ok: false, message: `오류: ${e instanceof Error ? e.message : String(e)}` });
       } finally {
-        setBusy(false);
+        setResetBusy(false);
       }
     },
-    [nickname, env, logout, showToast],
+    [resetNickname, env, logout, showToast],
+  );
+
+  // ── 세팅 제출 ──
+  const handleSet = useCallback(
+    async (e: React.FormEvent) => {
+      e.preventDefault();
+      if (!setNickname.trim()) { setSetResult({ ok: false, message: 'nickname을 입력해주세요.' }); return; }
+
+      setSetBusy(true);
+      setSetResult(null);
+      setSetData(null);
+      try {
+        const r = await callProxy('/admin/test/set/specialSubject/popup', { nickname: setNickname.trim() }, { env });
+        const json = JSON.parse(r.body) as SetResponse;
+        setSetData(json);
+        if (r.ok && json.isSuccess) {
+          showToast('완료');
+          setSetResult({ ok: true, message: json.systemMessage ?? '세팅 완료' });
+          setSetNickname('');
+        } else {
+          setSetResult({ ok: false, message: json.systemMessage ?? `실패 (${r.status})` });
+        }
+      } catch (e) {
+        if (e instanceof UnauthenticatedError) { await logout(); return; }
+        setSetResult({ ok: false, message: `오류: ${e instanceof Error ? e.message : String(e)}` });
+      } finally {
+        setSetBusy(false);
+      }
+    },
+    [setNickname, env, logout, showToast],
   );
 
   return (
     <div>
-      <p className="page-title">2022 전문과목 재선택 팝업 초기화</p>
+      <p className="page-title">2022 전문과목 재선택 팝업</p>
       <p className="page-subtitle">
-        전문과목 재선택 팝업 노출 여부를 결정하는 로그를 삭제합니다.
-        초기화 후 해당 유저에게 팝업이 다시 노출됩니다.
+        전문과목 재선택 팝업 관련 로그 초기화 및 세팅을 수행합니다.
       </p>
 
-      <form className="section" onSubmit={(e) => void handleSubmit(e)} noValidate>
-        <p className="section-title">🔄 전문과목 재선택 팝업 로그 초기화</p>
+      {/* ── 초기화 ── */}
+      <form className="section" onSubmit={(e) => void handleReset(e)} noValidate>
+        <p className="section-title">🔄 팝업 초기화</p>
 
         <div className="field">
-          <label htmlFor="ssp_nick">
+          <label htmlFor="ssp_reset_nick">
             nickname <span className="required">*</span>
           </label>
           <input
-            id="ssp_nick"
+            id="ssp_reset_nick"
             type="text"
             placeholder="닉네임 입력"
             autoComplete="off"
-            value={nickname}
-            onChange={(e) => setNickname(e.target.value)}
+            value={resetNickname}
+            onChange={(e) => setResetNickname(e.target.value)}
           />
         </div>
 
-        <button type="submit" className="btn btn-reset" disabled={busy}>
-          {busy ? '처리 중...' : '초기화'}
+        <button type="submit" className="btn btn-reset" disabled={resetBusy}>
+          {resetBusy ? '처리 중...' : '초기화'}
         </button>
 
-        <ResultBox result={result} />
+        <ResultBox result={resetResult} />
+      </form>
+
+      {/* ── 세팅 ── */}
+      <form className="section" style={{ marginTop: 16 }} onSubmit={(e) => void handleSet(e)} noValidate>
+        <p className="section-title">⚙️ 팝업 세팅</p>
+        <p style={{ margin: '0 0 12px', fontSize: 13, color: '#718096' }}>
+          사용 예시: 2015개정 교육과정 기준 과목을 전문과목에 추가한 뒤에 <strong>세팅</strong> 버튼을 눌러주세요.
+        </p>
+
+        <div className="field">
+          <label htmlFor="ssp_set_nick">
+            nickname <span className="required">*</span>
+          </label>
+          <input
+            id="ssp_set_nick"
+            type="text"
+            placeholder="닉네임 입력"
+            autoComplete="off"
+            value={setNickname}
+            onChange={(e) => setSetNickname(e.target.value)}
+          />
+        </div>
+
+        <button type="submit" className="btn btn-send" disabled={setBusy}>
+          {setBusy ? '처리 중...' : '세팅'}
+        </button>
+
+        <ResultBox result={setResult} />
+
+        {setData?.isSuccess && (
+          <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <span style={{
+                padding: '3px 10px', borderRadius: 12, fontSize: 12, fontWeight: 600,
+                background: setData.isShowSpecialSubject2022Popup ? '#f0fff4' : '#fff5f5',
+                border: `1px solid ${setData.isShowSpecialSubject2022Popup ? '#9ae6b4' : '#fed7d7'}`,
+                color: setData.isShowSpecialSubject2022Popup ? '#276749' : '#c53030',
+              }}>
+                팝업 노출 {setData.isShowSpecialSubject2022Popup ? '✅ 가능' : '❌ 불가'}
+              </span>
+              <span style={{ padding: '3px 10px', borderRadius: 12, fontSize: 12, background: '#ebf8ff', border: '1px solid #bee3f8', color: '#2b6cb0' }}>
+                추가 {setData.addedCount}건
+              </span>
+              <span style={{ padding: '3px 10px', borderRadius: 12, fontSize: 12, background: '#faf5ff', border: '1px solid #e9d8fd', color: '#553c9a' }}>
+                로그 삭제 {setData.removedLogCount}건
+              </span>
+            </div>
+
+            {setData.targetSubjects.length > 0 && (
+              <div>
+                <p style={{ margin: '8px 0 4px', fontSize: 12, fontWeight: 600, color: '#2d3748' }}>팝업 대상 과목</p>
+                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                  {setData.targetSubjects.map((s, i) => (
+                    <span key={i} style={{
+                      padding: '3px 10px', borderRadius: 12, fontSize: 12,
+                      background: '#f7fafc', border: '1px solid #e2e8f0', color: '#4a5568',
+                    }}>
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
       </form>
     </div>
   );
