@@ -49,6 +49,7 @@ import { BannerStatusTab } from "../../features/banner-status/BannerStatusTab";
 import { BannerClickLogTab } from "../../features/banner-status/BannerClickLogTab";
 import { AlimtalkTab } from "../../features/alimtalk/AlimtalkTab";
 import { AccessTokenTab } from "../../features/alimtalk/AccessTokenTab";
+import { SmsTab } from "../../features/alimtalk/SmsTab";
 import { CheckinAlimtalkTab } from "../../features/checkin-alimtalk/CheckinAlimtalkTab";
 import { AlimtalkButtonUrlTab } from "../../features/alimtalk-button-url/AlimtalkButtonUrlTab";
 import { MatchingTab } from "../../features/matching/MatchingTab";
@@ -346,6 +347,7 @@ export const GROUPS: readonly GroupConfig[] = [
         component: Noti99V2AlimtalkTab,
       },
       { id: "access-token", label: "액세스토큰", component: AccessTokenTab },
+      { id: "send-sms", label: "문자 발송", component: SmsTab },
     ],
   },
   {

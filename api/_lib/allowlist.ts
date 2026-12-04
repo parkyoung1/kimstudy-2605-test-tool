@@ -647,6 +647,12 @@ export const ALLOWLIST: readonly AllowlistEntry[] = [
     method: 'GET',
     dangerous: false,
   },
+  {
+    action: 'alimtalk:sendSms',
+    path: /^\/admin\/test\/send\/sms$/,
+    method: 'POST',
+    dangerous: false,
+  },
 ];
 
 export function matchAllowlist(
