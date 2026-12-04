@@ -21,7 +21,7 @@ export function AlarmSettingTab() {
       setError(null);
       setMessages([]);
       try {
-        const r = await callProxy("/admin/testr/set/alarm/setting", { nickname: nickname.trim() }, { env });
+        const r = await callProxy("/admin/test/set/alarm/setting", { nickname: nickname.trim() }, { env });
 
         if (!r.body.trim()) { setError(`빈 응답 (${r.status})`); return; }
         const json = JSON.parse(r.body) as { isSuccess: boolean; systemMessage: string | null };
