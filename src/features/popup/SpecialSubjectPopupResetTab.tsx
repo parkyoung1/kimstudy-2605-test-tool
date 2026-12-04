@@ -12,6 +12,7 @@ interface SetResponse {
   targetSubjects: string[];
   addedCount: number;
   removedLogCount: number;
+  converted?: boolean;
 }
 
 export function SpecialSubjectPopupResetTab() {
@@ -22,6 +23,7 @@ export function SpecialSubjectPopupResetTab() {
 
   // ── 세팅 폼 상태 ──
   const [setNickname, setSetNickname]     = useState('');
+  const [convert, setConvert]             = useState(false);
   const [setBusy, setSetBusy]             = useState(false);
   const [setResult, setSetResult]         = useState<ResultState | null>(null);
   const [setData, setSetData]             = useState<SetResponse | null>(null);
@@ -68,7 +70,9 @@ export function SpecialSubjectPopupResetTab() {
       setSetResult(null);
       setSetData(null);
       try {
-        const r = await callProxy('/admin/test/set/specialSubject/popup', { nickname: setNickname.trim() }, { env });
+        const params: Record<string, string> = { nickname: setNickname.trim() };
+        if (convert) params.convert = 'true';
+        const r = await callProxy('/admin/test/set/specialSubject/popup', params, { env });
         const json = JSON.parse(r.body) as SetResponse;
         setSetData(json);
         if (r.ok && json.isSuccess) {
@@ -141,6 +145,26 @@ export function SpecialSubjectPopupResetTab() {
           />
         </div>
 
+        <div style={{ marginBottom: 12 }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', userSelect: 'none' }}>
+            <input
+              type="checkbox"
+              checked={convert}
+              onChange={(e) => setConvert(e.target.checked)}
+              style={{ width: 16, height: 16, cursor: 'pointer' }}
+            />
+            <span style={{ fontSize: 13, fontWeight: 600, color: convert ? '#c05621' : '#4a5568' }}>
+              과목 변환 포함 (convert=true)
+            </span>
+          </label>
+          {convert && (
+            <p style={{ margin: '6px 0 0 26px', fontSize: 12, color: '#c05621' }}>
+              대상 생성 후 선생님 과목을 2022 교육과정으로 변환합니다.
+              전문과목 물리 I → 물리학, 수업과목 물리 I → 물리학·역학과 에너지 등.
+            </p>
+          )}
+        </div>
+
         <button type="submit" className="btn btn-send" disabled={setBusy}>
           {setBusy ? '처리 중...' : '세팅'}
         </button>
@@ -164,6 +188,16 @@ export function SpecialSubjectPopupResetTab() {
               <span style={{ padding: '3px 10px', borderRadius: 12, fontSize: 12, background: '#faf5ff', border: '1px solid #e9d8fd', color: '#553c9a' }}>
                 로그 삭제 {setData.removedLogCount}건
               </span>
+              {setData.converted !== undefined && (
+                <span style={{
+                  padding: '3px 10px', borderRadius: 12, fontSize: 12, fontWeight: 600,
+                  background: setData.converted ? '#fffff0' : '#f7fafc',
+                  border: `1px solid ${setData.converted ? '#f6e05e' : '#e2e8f0'}`,
+                  color: setData.converted ? '#744210' : '#718096',
+                }}>
+                  과목 변환 {setData.converted ? '✅ 완료' : '— 없음'}
+                </span>
+              )}
             </div>
 
             {setData.targetSubjects.length > 0 && (
