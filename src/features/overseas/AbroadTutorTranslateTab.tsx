@@ -715,62 +715,11 @@ export function AbroadTutorTranslateTab() {
       <p className="page-title">소개서 번역</p>
       <p className="page-subtitle">선생님의 소개서 정보를 다국어로 번역하거나 번역 데이터를 초기화합니다.</p>
 
+      {/* 소개서 번역 실행 — 숨김
       <div className="section">
-        <p className="section-title">소개서 번역 실행</p>
-        <p style={{ margin: "0 0 12px", fontSize: 13, color: "#718096" }}>
-          번역은 백그라운드에서 진행되며 즉시 완료되지 않을 수 있습니다.
-        </p>
-
-        <div className="field">
-          <label htmlFor="att_nickname">
-            nickname <span className="required">*</span>
-          </label>
-          <input
-            id="att_nickname"
-            type="text"
-            placeholder="닉네임 입력"
-            autoComplete="off"
-            value={translateNickname}
-            onChange={(e) => setTranslateNickname(e.target.value)}
-          />
-        </div>
-
-        <button
-          type="button"
-          className="btn btn-send"
-          disabled={translateBusyType !== null}
-          onClick={() => void handleTranslate(null)}
-          style={{ marginBottom: 10, width: "100%" }}
-        >
-          {translateBusyType === "__all__" ? "요청 중..." : "전체번역"}
-        </button>
-
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-          {TRANSLATE_TYPES.map(({ label, type }) => (
-            <button
-              key={type}
-              type="button"
-              disabled={translateBusyType !== null}
-              onClick={() => void handleTranslate(type)}
-              style={{
-                padding: "6px 14px",
-                borderRadius: 6,
-                fontSize: 13,
-                fontWeight: 500,
-                cursor: translateBusyType !== null ? "not-allowed" : "pointer",
-                border: "1px solid #cbd5e0",
-                background: translateBusyType === type ? "#ebf8ff" : "#f7fafc",
-                color: translateBusyType === type ? "#2b6cb0" : "#4a5568",
-                opacity: translateBusyType !== null && translateBusyType !== type ? 0.6 : 1,
-              }}
-            >
-              {translateBusyType === type ? "요청 중..." : label}
-            </button>
-          ))}
-        </div>
-
-        <ResultBox result={translateResult} />
+        ...
       </div>
+      */}
 
       <form className="section" onSubmit={(e) => void handleView(e)} noValidate>
         <p className="section-title">번역 결과 조회</p>
@@ -803,32 +752,11 @@ export function AbroadTutorTranslateTab() {
 
       {viewData && <TranslationResultView data={viewData} />}
 
-      <form className="section" onSubmit={(e) => void handleReset(e)} noValidate>
-        <p className="section-title">소개서 번역 초기화</p>
-        <p style={{ margin: "0 0 12px", fontSize: 13, color: "#718096" }}>
-          해당 닉네임의 번역 데이터를 초기화합니다. <code>includePre=true</code>로 호출되며 사전 번역 데이터도 함께 삭제됩니다.
-        </p>
-
-        <div className="field">
-          <label htmlFor="atr_nickname">
-            nickname <span className="required">*</span>
-          </label>
-          <input
-            id="atr_nickname"
-            type="text"
-            placeholder="닉네임 입력"
-            autoComplete="off"
-            value={resetNickname}
-            onChange={(e) => setResetNickname(e.target.value)}
-          />
-        </div>
-
-        <button type="submit" className="btn btn-reset" disabled={resetBusy}>
-          {resetBusy ? "처리 중..." : "번역 초기화"}
-        </button>
-
-        <ResultBox result={resetResult} />
+      {/* 소개서 번역 초기화 — 숨김
+      <form className="section" ...>
+        ...
       </form>
+      */}
     </div>
   );
 }

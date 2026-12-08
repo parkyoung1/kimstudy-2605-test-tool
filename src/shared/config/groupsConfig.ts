@@ -152,11 +152,7 @@ export const GROUPS: readonly GroupConfig[] = [
         label: "이메일발송(버튼url)",
         component: OverseasSendCustomEmailTab,
       },
-      {
-        id: "translation-queue",
-        label: "번역 워커 실행",
-        component: AbroadTranslationQueueTab,
-      },
+      // { id: "translation-queue", label: "번역 워커 실행", component: AbroadTranslationQueueTab },
       {
         id: "nickname-convert",
         label: "선생님닉네임변환",
@@ -193,7 +189,7 @@ export const GROUPS: readonly GroupConfig[] = [
     id: "account",
     label: "계정 상태 관리",
     features: [
-      { id: "alarm-setting", label: "학생학부모 알람설정 분기 초기화", component: AlarmSettingTab, badge: "new" },
+      { id: "alarm-setting", label: "학생학부모 알람설정 분기 초기화", component: AlarmSettingTab },
       { id: "pass-reset", label: "PASS 인증 초기화", component: PassResetTab },
       {
         id: "degrade-black",
@@ -220,7 +216,7 @@ export const GROUPS: readonly GroupConfig[] = [
     id: "popup",
     label: "팝업 관련",
     features: [
-      { id: "special-subject-popup-reset", label: "2022전문과목재선택 팝업", component: SpecialSubjectPopupResetTab, badge: "new" },
+      { id: "special-subject-popup-reset", label: "2022전문과목재선택 팝업", component: SpecialSubjectPopupResetTab },
       { id: "engage-popup", label: "과외구함 팝업", component: EngagePopupTab },
       {
         id: "budget-popup-reset",
@@ -253,7 +249,7 @@ export const GROUPS: readonly GroupConfig[] = [
     id: "recruit",
     label: "모집공고/채팅",
     features: [
-      { id: "quick-reply", label: "간편답변 초기화", component: QuickReplyTab },
+      // { id: "quick-reply", label: "간편답변 초기화", component: QuickReplyTab },
       {
         id: "clone-request",
         label: "모집공고 복제",
