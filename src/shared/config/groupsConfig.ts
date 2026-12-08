@@ -17,7 +17,7 @@ import { SuhaengPaymentAddTab } from "../../features/suhaeng/SuhaengPaymentAddTa
 import { SuhaengPaymentResetTab } from "../../features/suhaeng/SuhaengPaymentResetTab";
 import { AbroadKeywordPoolTab } from "../../features/overseas/AbroadKeywordPoolTab";
 import { AbroadTutorTranslateTab } from "../../features/overseas/AbroadTutorTranslateTab";
-import { AbroadTranslationQueueTab } from "../../features/overseas/AbroadTranslationQueueTab";
+// import { AbroadTranslationQueueTab } from "../../features/overseas/AbroadTranslationQueueTab";
 import { AbroadChangeEmailTab } from "../../features/overseas/AbroadChangeEmailTab";
 import { PassResetTab } from "../../features/pass-reset/PassResetTab";
 import { SafetyNumberTab } from "../../features/account/SafetyNumberTab";
@@ -35,7 +35,7 @@ import { AcademyLawPopupTab } from "../../features/patch-2607/AcademyLawPopupTab
 import { IncheonPopupResetTab } from "../../features/popup/IncheonPopupResetTab";
 import { StandardRegulationsResetTab } from "../../features/popup/StandardRegulationsResetTab";
 import { CurationPopupResetTab } from "../../features/patch-2608/CurationPopupResetTab";
-import { QuickReplyTab } from "../../features/quick-reply/QuickReplyTab";
+// import { QuickReplyTab } from "../../features/quick-reply/QuickReplyTab";
 import { CloneRequestTab } from "../../features/patch-2607/CloneRequestTab";
 import { LessonRequestDateTab } from "../../features/patch-2607/LessonRequestDateTab";
 import { RecommendSubjectTab } from "../../features/patch-2608/RecommendSubjectTab";

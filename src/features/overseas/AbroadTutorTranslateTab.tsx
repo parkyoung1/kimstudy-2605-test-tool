@@ -2,7 +2,6 @@ import { useState, useCallback } from "react";
 import { callProxy, UnauthenticatedError } from "../../shared/api/client";
 import { useAuth } from "../../shared/auth/AuthProvider";
 import { useEnv } from "../../shared/config/EnvContext";
-import { ResultBox, type ResultState } from "../../shared/ui/ResultBox";
 
 // ─── 실제 응답 구조 타입 ──────────────────────────────────────────────────────
 // 응답 루트에 데이터가 직접 위치 (result 래퍼 없음)
@@ -589,27 +588,9 @@ function TranslationResultView({ data }: { data: TutorTranslationResponse }) {
   );
 }
 
-const TRANSLATE_TYPES: { label: string; type: string }[] = [
-  { label: "소개서", type: "classInfo" },
-  { label: "멀티소개서", type: "multi" },
-  { label: "수업교재", type: "textbook" },
-  { label: "한회차수업계획", type: "singleSessionPlan" },
-  { label: "경험", type: "experience" },
-  { label: "경력", type: "career" },
-  { label: "후기", type: "review" },
-];
-
 // ─── 메인 컴포넌트 ────────────────────────────────────────────────────────────
 
 export function AbroadTutorTranslateTab() {
-  const [translateNickname, setTranslateNickname] = useState("");
-  const [translateBusyType, setTranslateBusyType] = useState<string | null>(null);
-  const [translateResult, setTranslateResult]     = useState<ResultState | null>(null);
-
-  const [resetNickname, setResetNickname] = useState("");
-  const [resetBusy, setResetBusy]         = useState(false);
-  const [resetResult, setResetResult]     = useState<ResultState | null>(null);
-
   const [viewNickname, setViewNickname] = useState("");
   const [viewBusy, setViewBusy]         = useState(false);
   const [viewError, setViewError]       = useState<string | null>(null);
@@ -617,66 +598,6 @@ export function AbroadTutorTranslateTab() {
 
   const { logout } = useAuth();
   const { env }    = useEnv();
-
-  const handleTranslate = useCallback(
-    async (type: string | null) => {
-      if (!translateNickname.trim()) { setTranslateResult({ ok: false, message: "닉네임을 입력해주세요." }); return; }
-
-      const busyKey = type ?? "__all__";
-      setTranslateBusyType(busyKey);
-      setTranslateResult(null);
-      try {
-        const params: Record<string, string> = { nickname: translateNickname.trim() };
-        if (type) params.type = type;
-        const r = await callProxy("/admin/test/abroad/translate/nickname", params, { env });
-
-        if (!r.body.trim()) { setTranslateResult({ ok: false, message: `빈 응답 (${r.status})` }); return; }
-        const json = JSON.parse(r.body) as { isSuccess: boolean; systemMessage: string | null };
-        if (r.ok && json.isSuccess) {
-          setTranslateResult({ ok: true, message: json.systemMessage ?? "번역이 진행중입니다." });
-        } else {
-          setTranslateResult({ ok: false, message: json.systemMessage ?? `실패 (${r.status})` });
-        }
-      } catch (e) {
-        if (e instanceof UnauthenticatedError) { await logout(); return; }
-        setTranslateResult({ ok: false, message: `오류: ${e instanceof Error ? e.message : String(e)}` });
-      } finally {
-        setTranslateBusyType(null);
-      }
-    },
-    [translateNickname, env, logout],
-  );
-
-
-  const handleReset = useCallback(
-    async (e: React.FormEvent) => {
-      e.preventDefault();
-      if (!resetNickname.trim()) { setResetResult({ ok: false, message: "닉네임을 입력해주세요." }); return; }
-
-      setResetBusy(true);
-      setResetResult(null);
-      try {
-        const r = await callProxy("/admin/test/abroad/translate/reset", {
-          nickname: resetNickname.trim(),
-          includePre: "true",
-        }, { env });
-
-        if (!r.body.trim()) { setResetResult({ ok: false, message: `빈 응답 (${r.status})` }); return; }
-        const json = JSON.parse(r.body) as { isSuccess: boolean; systemMessage: string | null };
-        if (r.ok && json.isSuccess) {
-          setResetResult({ ok: true, message: json.systemMessage ?? "번역 초기화 완료" });
-        } else {
-          setResetResult({ ok: false, message: json.systemMessage ?? `실패 (${r.status})` });
-        }
-      } catch (e) {
-        if (e instanceof UnauthenticatedError) { await logout(); return; }
-        setResetResult({ ok: false, message: `오류: ${e instanceof Error ? e.message : String(e)}` });
-      } finally {
-        setResetBusy(false);
-      }
-    },
-    [resetNickname, env, logout],
-  );
 
   const handleView = useCallback(
     async (e: React.FormEvent) => {
