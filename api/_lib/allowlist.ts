@@ -653,6 +653,12 @@ export const ALLOWLIST: readonly AllowlistEntry[] = [
     method: 'POST',
     dangerous: false,
   },
+  {
+    action: 'kimInstructor:scheduler',
+    path: /^\/admin\/test\/send\/kimacademy\/scheduler$/,
+    method: 'GET',
+    dangerous: false,
+  },
 ];
 
 export function matchAllowlist(

@@ -65,6 +65,7 @@ import { AccountRecoveryTab } from "../../features/kim-instructor-test/AccountRe
 import { PassAuthTab } from "../../features/kim-instructor-test/PassAuthTab";
 import { AcademyRequirementResetTab } from "../../features/patch-2607/AcademyRequirementResetTab";
 import { ApplyChatResetTab } from "../../features/patch-2607/ApplyChatResetTab";
+import { KimAcademySchedulerTab } from "../../features/kim-instructor-test/KimAcademySchedulerTab";
 import { TutorBoostTab } from "../../features/tutor-boost/TutorBoostTab";
 import { PassPredictAlimtalkTab } from "../../features/patch-2607/PassPredictAlimtalkTab";
 import { PassPredictorResetTab } from "../../features/patch-2607/PassPredictorResetTab";
@@ -381,6 +382,7 @@ export const GROUPS: readonly GroupConfig[] = [
         label: "제안·채팅 초기화",
         component: ApplyChatResetTab,
       },
+      { id: "scheduler", label: "스케줄러(테스트)발송", component: KimAcademySchedulerTab },
     ],
   },
   {
